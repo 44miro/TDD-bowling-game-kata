@@ -53,4 +53,9 @@ public class GameTest {
         rollMany(16, 0);
         assertEquals(24, game.score());
     }
-}
+
+    @Test
+    public void testPerfectGame() {
+        rollMany(12, 10);
+        assertEquals(300, game.score());
+    }}
