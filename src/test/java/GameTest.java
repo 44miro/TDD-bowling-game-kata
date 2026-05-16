@@ -21,4 +21,10 @@ public class GameTest {
         rollMany(20, 0);
         assertEquals(0, game.score());
     }
+
+    @Test
+    public void testAllOnes() {
+        rollMany(20, 1);
+        assertEquals(20, game.score());
+    }
 }
