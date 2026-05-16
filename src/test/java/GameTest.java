@@ -1,4 +1,6 @@
 import org.junit.Before;
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 public class GameTest {
     private Game game;
@@ -6,5 +8,17 @@ public class GameTest {
     @Before
     public void setUp() {
         game = new Game();
+    }
+
+    private void rollMany(int n, int pins) {
+        for (int i = 0; i < n; i++) {
+            game.roll(pins);
+        }
+    }
+
+    @Test
+    public void testGutterGame() {
+        rollMany(20, 0);
+        assertEquals(0, game.score());
     }
 }
