@@ -3,6 +3,12 @@ public class Game {
     private int currentRoll = 0;
 
     public void roll(int pins) {
+        if (pins < 0 || pins > 10) {
+            throw new IllegalArgumentException("niepoprawna ilosc kregli: " + pins);
+        }
+        if (currentRoll >= 21) {
+            throw new IllegalStateException("gra sie skonczyla.");
+        }
         rolls[currentRoll++] = pins;
     }
 

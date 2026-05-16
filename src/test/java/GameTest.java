@@ -58,4 +58,21 @@ public class GameTest {
     public void testPerfectGame() {
         rollMany(12, 10);
         assertEquals(300, game.score());
-    }}
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testNegativeRollThrowsException() {
+        game.roll(-1);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testRollOverTenThrowsException() {
+        game.roll(11);
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void testRollingAfterGameOverThrowsException() {
+        rollMany(21, 0);
+        game.roll(1);
+    }
+}
