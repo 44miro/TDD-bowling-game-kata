@@ -27,4 +27,17 @@ public class GameTest {
         rollMany(20, 1);
         assertEquals(20, game.score());
     }
+
+    private void rollSpare() {
+        game.roll(5);
+        game.roll(5);
+    }
+
+    @Test
+    public void testOneSpare() {
+        rollSpare();
+        game.roll(3);
+        rollMany(17, 0);
+        assertEquals(16, game.score());
+    }
 }
